@@ -1,0 +1,224 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<title>Joint Journey – Kinesiology 2 Board Game</title>
+<meta name="claude:search" content="A team board game for Kinesiology 2 students about synovial joint types, joint stability and mobility, and the roles of ligaments and muscles. Teams roll a dice, move along a board and answer multiple-choice questions to earn points before a countdown ends. Also known as a quiz board game or study game.">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Fredoka:wght@400;600;700&display=swap">
+<style>
+:root{--bg:#eef4ef;--card:#fff;--ink:#16261c;--mute:#5a6b60;--line:#cfdcd2;--green:#1f5130;--gold:#e0a100;--blue:#2a5d9f;--bad:#b3261e;--ok:#1b7a3d;box-sizing:border-box;padding-top:env(safe-area-inset-top,0px);padding-bottom:env(safe-area-inset-bottom,0px);color-scheme:light}
+@media (prefers-color-scheme:dark){:root:not([data-theme="light"]){--bg:#0f1a13;--card:#18271d;--ink:#e8f1ea;--mute:#9bb0a1;--line:#2c4234;--green:#6fcf8f;--gold:#f0b92a;--blue:#7fb0ee;--bad:#ff8a80;--ok:#6fcf8f;color-scheme:dark}}
+:root[data-theme="dark"]{--bg:#0f1a13;--card:#18271d;--ink:#e8f1ea;--mute:#9bb0a1;--line:#2c4234;--green:#6fcf8f;--gold:#f0b92a;--blue:#7fb0ee;--bad:#ff8a80;--ok:#6fcf8f;color-scheme:dark}
+*{box-sizing:border-box}
+body{margin:0;background:var(--bg);color:var(--ink);font:16px/1.5 "Trebuchet MS",Verdana,sans-serif}
+main{max-width:860px;margin:0 auto;padding:16px}
+h1{font-family:Georgia,"Times New Roman",serif;font-size:2rem;margin:.2em 0;color:var(--green)}
+h2{font-family:Georgia,serif;margin:.2em 0 .5em}
+.sub{color:var(--mute);margin:0 0 16px}
+.panel{background:var(--card);border:1px solid var(--line);border-radius:14px;padding:16px;margin-bottom:14px}
+input,select,button{font:inherit}
+input,select{padding:10px;border:1px solid var(--line);border-radius:8px;background:var(--bg);color:var(--ink)}
+button{cursor:pointer;border:0;border-radius:8px;padding:10px 16px;background:var(--green);color:#fff;font-weight:700}
+:root[data-theme="dark"] button,
+@media (prefers-color-scheme:dark){}
+button.alt{background:var(--blue);color:#fff}
+button:disabled{opacity:.5;cursor:not-allowed}
+button:focus-visible,input:focus-visible,select:focus-visible{outline:3px solid var(--gold);outline-offset:2px}
+.row{display:flex;gap:8px;flex-wrap:wrap;align-items:center}
+.chip{display:inline-flex;gap:6px;align-items:center;padding:4px 10px;border-radius:99px;border:2px solid;font-weight:700}
+#hud{display:flex;justify-content:space-between;gap:10px;flex-wrap:wrap;align-items:center}
+#timer{font:700 1.8rem Georgia,serif;font-variant-numeric:tabular-nums}
+#timer.low{color:var(--bad)}
+#score{display:grid;grid-template-columns:repeat(auto-fit,minmax(130px,1fr));gap:8px}
+.sc{border:2px solid var(--line);border-radius:10px;padding:8px;background:var(--card)}
+.sc.turn{border-color:var(--gold);box-shadow:0 0 0 3px color-mix(in srgb,var(--gold) 35%,transparent)}
+.sc b{display:block}
+.sc span{font-size:1.5rem;font-weight:700}
+#board{display:grid;grid-template-columns:repeat(5,1fr);gap:8px}
+.tile{min-height:70px;border-radius:10px;border:1px solid var(--line);background:var(--card);padding:4px;font-size:.75rem;position:relative;display:flex;flex-direction:column;justify-content:space-between}
+.tile i{font-style:normal;color:var(--mute)}
+.tile.star{background:color-mix(in srgb,var(--gold) 30%,var(--card));border-color:var(--gold)}
+.tile.start{background:color-mix(in srgb,var(--green) 22%,var(--card))}
+.tok{display:flex;flex-wrap:wrap;gap:3px}
+.tok em{width:18px;height:18px;border-radius:50%;border:2px solid var(--card);display:inline-block;font-style:normal;font-size:.65rem;color:#fff;text-align:center;line-height:14px;font-weight:700}
+#q{border:2px solid var(--blue)}
+#q h3{margin:.2em 0 .6em;font-size:1.15rem}
+.opt{display:block;width:100%;text-align:left;margin:6px 0;background:var(--bg);color:var(--ink);border:2px solid var(--line);font-weight:500}
+.opt.ok{border-color:var(--ok);background:color-mix(in srgb,var(--ok) 20%,var(--bg))}
+.opt.no{border-color:var(--bad);background:color-mix(in srgb,var(--bad) 18%,var(--bg))}
+.why{color:var(--mute);margin:.5em 0}
+#dice{font:700 2.2rem Georgia,serif;width:64px;height:64px;border-radius:12px;border:3px solid var(--ink);display:grid;place-items:center;background:var(--card)}
+.hide{display:none!important}
+li{margin:.25em 0}
+:root:root:root{--bg:#f2fbff;--card:#ffffff;--ink:#1d2a44;--mute:#5b6b8a;--line:#cfe3f6;--green:#7c4dff;--gold:#ffc400;--blue:#00a6fb;--bad:#ff4d6d;--ok:#12b886;color-scheme:light}
+body{font-family:Fredoka,"Trebuchet MS",Verdana,sans-serif;background:radial-gradient(circle at 8% 4%,#ffe3ec 0,transparent 32%),radial-gradient(circle at 95% 10%,#d9f2ff 0,transparent 35%),radial-gradient(circle at 50% 100%,#fff2c2 0,transparent 40%),#f2fbff;background-attachment:fixed}
+h1,h2,#timer,#dice{font-family:Fredoka,Georgia,sans-serif}
+h1{font-size:clamp(2.2rem,8vw,3.4rem);text-align:center;margin:.1em 0;background:linear-gradient(90deg,#ff4d6d,#ff9f1c,#12b886,#00a6fb,#7c4dff);-webkit-background-clip:text;background-clip:text;color:transparent}
+.sub{text-align:center}
+.panel{border:3px solid var(--ink);border-radius:20px;box-shadow:0 6px 0 var(--ink)}
+button{border-radius:99px;padding:11px 20px;box-shadow:0 4px 0 rgba(0,0,0,.28);transition:transform .08s,box-shadow .08s}
+button:active:not(:disabled){transform:translateY(3px);box-shadow:0 1px 0 rgba(0,0,0,.28)}
+#roll{background:#ff4d6d;font-size:1.1rem}
+#start,#addTeam{background:#12b886}
+#dice{border-radius:16px;background:#ffc400;color:#1d2a44;width:72px;height:72px;font-size:2.6rem;box-shadow:0 5px 0 var(--ink)}
+#board{gap:10px;background:#fff}
+.tile{border:2.5px solid var(--ink);border-radius:16px;font-weight:600;font-size:.85rem}
+.tile:nth-child(4n+1){background:#ffe0e8}.tile:nth-child(4n+2){background:#d9f2ff}.tile:nth-child(4n+3){background:#d8f8ea}.tile:nth-child(4n){background:#eadfff}
+.tile.start{background:#bff0d4}
+.tile.star{background:#ffd84d;box-shadow:0 0 0 3px #fff,0 0 0 6px #ff9f1c}
+.tile i{color:var(--ink);font-style:normal}
+.tok em{width:24px;height:24px;line-height:19px;font-size:.8rem;border:2.5px solid var(--ink)}
+.sc{border:3px solid var(--ink);border-radius:16px;box-shadow:0 4px 0 var(--ink)}
+.sc.turn{background:#fff3b0;transform:scale(1.04)}
+#q{border-color:var(--ink);background:#fffbe6}
+.opt{border-radius:16px;border:3px solid var(--ink);background:#fff;font-weight:600;box-shadow:0 3px 0 var(--ink)}
+.opt:hover:not(:disabled){background:#e6f6ff}
+.opt.ok{background:#b8f2d6}.opt.no{background:#ffc9d3}
+#timer{color:#7c4dff}
+.chip{border-width:3px;background:#fff}
+</style>
+</head>
+<body>
+<main>
+<h1>🦴 Joint Journey 🎲</h1>
+<p class="sub">Kinesiology 2 · Chapter 2, pages 6–10 · Joint types, stability and mobility, ligaments and muscles</p>
+
+<section id="setup" class="panel">
+  <h2>Create your teams</h2>
+  <div class="row">
+    <input id="tname" placeholder="Team name" maxlength="20" aria-label="Team name">
+    <button id="addTeam">Create team</button>
+  </div>
+  <ul id="teamList"></ul>
+  <div class="row" style="margin-top:10px">
+    <label for="dur">Game duration</label>
+    <select id="dur"><option value="10">10 minutes</option><option value="15" selected>15 minutes</option><option value="20">20 minutes</option><option value="30">30 minutes</option></select>
+    <button id="start" disabled>Start game</button>
+  </div>
+  <p class="sub" style="margin-top:12px">How to play: teams take turns rolling the dice and moving around the board. Each landing asks a question. A correct answer earns 10 points, or 20 on a star tile. When the timer ends, the team with the most points wins. Add 2 to 6 teams.</p>
+</section>
+
+<section id="game" class="hide">
+  <div class="panel" id="hud">
+    <div><div class="sub" style="margin:0">Time left</div><div id="timer">15:00</div></div>
+    <div id="turnTxt"></div>
+    <div class="row"><div id="dice" aria-live="polite">–</div><button id="roll">Roll dice</button></div>
+  </div>
+  <div id="score" style="margin-bottom:14px"></div>
+  <div id="board" class="panel"></div>
+  <div id="q" class="panel hide" aria-live="polite">
+    <h3 id="qt"></h3><div id="opts"></div>
+    <p class="why" id="why"></p>
+    <button id="next" class="alt hide">Next turn</button>
+  </div>
+</section>
+
+<section id="end" class="panel hide">
+  <h2 id="winner"></h2>
+  <div id="final"></div>
+  <button id="again" style="margin-top:10px">Play again</button>
+</section>
+</main>
+
+<script>
+// Questions come only from pages 6–10 of the course notes.
+var Q=[
+["Which joint type has two flat bony surfaces that butt against each other and allows limited gliding?",["Arthrodial","Ginglymus","Trochoidal","Sellar"],0,"Arthrodial (gliding, plane) joints permit limited gliding, e.g. carpal bones and tarsometatarsal joints."],
+["Which is an example of a condyloidal (ellipsoid) joint?",["Radiocarpal joint of the wrist","Elbow (humeroulnar)","Hip","Proximal radioulnar"],0,"The radiocarpal joint and the 2nd–5th metacarpophalangeal joints are condyloidal."],
+["Condyloidal joints permit movement in…",["Two planes without rotation","All planes","One plane only","Rotation around a long axis"],0,"Condyloidal joints are biaxial: two planes, no rotation."],
+["Which joints are enarthrodial (multiaxial ball-and-socket)?",["Shoulder and hip","Elbow and knee","Wrist and thumb","Radioulnar joints"],0,"Glenohumeral and acetabulofemoral joints move in all planes."],
+["A ginglymus (hinge) joint permits…",["A wide range of movement in only one plane","Movement in all planes","Limited gliding only","Rotation around a long axis"],0,"Elbow (humeroulnar), ankle (talocrural) and knee (tibiofemoral) are hinge joints."],
+["Which joint type is found at the thumb carpometacarpal joint?",["Sellar (saddle)","Trochoidal","Arthrodial","Ginglymus"],0,"Sellar joints allow ball-and-socket movement except slight rotation."],
+["Some anatomists also classify which joint as sellar?",["Sternoclavicular","Glenohumeral","Talocrural","Radiocarpal"],0,"The sternoclavicular joint is sometimes classed as sellar."],
+["Trochoidal (pivot, screw) joints allow…",["Rotation around a long axis","Gliding between flat surfaces","Movement in two planes","Movement in all planes"],0,"Example: rotation of the radius on the ulna at the radioulnar joints."],
+["Generally, the more mobile a joint is, the…",["Less stable it is","More stable it is","Stronger its ligaments","Smaller its capsule"],0,"Mobility and stability are inversely related."],
+["Davis’s law states that soft tissue under appropriate tension will…",["Adapt over time by lengthening","Gradually shorten","Turn into bone","Lose all elasticity"],0,"Tissue kept loose or shortened will gradually shorten."],
+["Wolff’s law applies to which tissue?",["Bone","Ligament","Muscle","Cartilage"],0,"Wolff’s law is for bone; Davis’s law is for soft tissue."],
+["How many major factors affect the total stability of a joint?",["Five","Three","Four","Six"],0,"Bones, cartilage, ligaments and connective tissue, muscles, and proprioception and motor control."],
+["Hyperlaxity (“loose-jointed”) is primarily due to…",["A higher elastin-to-collagen ratio","A lower elastin-to-collagen ratio","Deeper joint surfaces","Stronger muscles"],0,"Lower ratios make a person tighter."],
+["Which structures provide static stability to joints?",["Ligaments and connective tissue","Muscles in contraction","Proprioceptors","Tendon reflexes"],0,"Static: bony architecture, cartilaginous structure, ligamentous laxity."],
+["Muscles provide dynamic stability when…",["Actively contracting","Relaxed","Stretched passively","Shortened over time"],0,"Without active tension, muscles give minimal static stability."],
+["Proprioception is best described as…",["A subconscious mechanism regulating posture and movement","The strength of a muscle","The laxity of a ligament","The depth of a joint surface"],0,"It responds to stimuli from receptors in joints, tendons, muscles and the inner ear."],
+["Muscle strength and endurance are not very useful for stability unless…",["They can be activated precisely when needed","They are very high","The joint is hypermobile","Ligaments are removed"],0,"That is why proprioception and motor control matter."],
+["Muscle flexibility may affect…",["The total range of joint motion possible","Bone depth","Elastin content","The number of ligaments"],0,"Strength and endurance stabilize; flexibility affects range of motion."],
+["Menisci, glenoid labrum and acetabular labrum belong to which stability factor?",["Cartilage","Bones","Muscles","Proprioception"],0,"They assist joint congruency and stability."],
+["In the musculoskeletal field a ligament attaches…",["One bone to another bone","Muscle to bone","Muscle to muscle","Skin to bone"],0,"Ligaments cross a joint, holding its bones together."],
+["Ligaments of a synovial joint form as thickenings of the…",["Outer fibrous layer of the joint capsule","Synovial fluid","Articular cartilage","Tendon sheath"],0,"Hence the term ligamentous/joint capsule complex."],
+["Functionally, the purpose of a ligament is to…",["Limit motion at a joint","Generate force","Absorb all shock","Produce synovial fluid"],0,"Ligaments restrict motion."],
+["Synovial joint ligaments are usually…",["Extra-articular","Intra-articular","Inside muscle","Inside bone"],0,"Occasionally a ligament lies inside the joint cavity (intra-articular)."],
+["A muscle is a soft tissue structure specialized to…",["Contract","Limit motion","Store synovial fluid","Form bone"],0,"Its major function is to contract and generate force on one or both bones."],
+["Which muscle crosses both the shoulder and elbow joints?",["Biceps brachii","Popliteus","Triceps surae","Gluteus"],0,"Some muscles cross more than one joint."],
+["Which tendon runs through the glenohumeral (shoulder) joint?",["Long head of the biceps brachii","Popliteus","Proximal radioulnar tendon","Hamstring"],0,"The proximal tendon of the popliteus lies within the knee joint."],
+["Besides allowing motion, a joint may also serve the purpose of…",["Shock absorption","Blood production","Hormone release","Nerve growth"],0,"This is covered under Joints and Shock Absorption."]
+];
+var COLORS=["#ff4d6d","#00a6fb","#12b886","#9b5de5","#ff9f1c","#f15bb5"];
+var N=20,STAR={4:1,9:1,14:1,19:1};
+var teams=[],turn=0,pts=[],pos=[],left=0,tick=null,used=[],cur=null,busy=false,over=false;
+function $(i){return document.getElementById(i)}
+function esc(s){var d=document.createElement("div");d.textContent=s;return d.innerHTML}
+function drawTeams(){
+  $("teamList").innerHTML=teams.map(function(t,i){return '<li><span class="chip" style="border-color:'+COLORS[i]+'">'+esc(t)+'</span></li>'}).join("");
+  $("start").disabled=teams.length<2;
+  $("addTeam").disabled=teams.length>=6;
+}
+$("addTeam").onclick=function(){var v=$("tname").value.trim();if(!v||teams.length>=6)return;teams.push(v);$("tname").value="";drawTeams();$("tname").focus()};
+$("tname").onkeydown=function(e){if(e.key==="Enter")$("addTeam").click()};
+function fmt(s){var m=Math.floor(s/60),r=s%60;return (m<10?"0":"")+m+":"+(r<10?"0":"")+r}
+$("start").onclick=function(){
+  left=parseInt($("dur").value,10)*60;pts=teams.map(function(){return 0});pos=teams.map(function(){return 0});
+  turn=0;used=[];over=false;busy=false;
+  $("setup").classList.add("hide");$("end").classList.add("hide");$("game").classList.remove("hide");
+  render();clearInterval(tick);
+  tick=setInterval(function(){left--;$("timer").textContent=fmt(Math.max(left,0));$("timer").className=left<=60?"low":"";if(left<=0)finish()},1000);
+  $("timer").textContent=fmt(left);
+};
+function render(){
+  var b="";
+  for(var i=0;i<N;i++){
+    var tk=teams.map(function(t,k){return pos[k]===i?'<em style="background:'+COLORS[k]+'" title="'+esc(t)+'">'+(k+1)+'</em>':''}).join("");
+    b+='<div class="tile'+(STAR[i]?' star':'')+(i===0?' start':'')+'"><i>'+(i===0?'🏁 Start':(STAR[i]?'⭐ x2':i))+'</i><div class="tok">'+tk+'</div></div>';
+  }
+  $("board").innerHTML=b;
+  $("score").innerHTML=teams.map(function(t,k){return '<div class="sc'+(k===turn?' turn':'')+'" style="border-left:8px solid '+COLORS[k]+'"><b>'+esc(t)+'</b><span>'+pts[k]+'</span> pts</div>'}).join("");
+  $("turnTxt").innerHTML='Turn: <span class="chip" style="border-color:'+COLORS[turn]+'">'+esc(teams[turn])+'</span>';
+}
+$("roll").onclick=function(){
+  if(busy||over)return;busy=true;$("roll").disabled=true;
+  var n=0,iv=setInterval(function(){$("dice").textContent=1+Math.floor(Math.random()*6);if(++n>8){clearInterval(iv);var d=1+Math.floor(Math.random()*6);$("dice").textContent=d;pos[turn]=(pos[turn]+d)%N;render();ask()}},70);
+};
+function ask(){
+  if(used.length>=Q.length)used=[];
+  var idx;do{idx=Math.floor(Math.random()*Q.length)}while(used.indexOf(idx)>-1);
+  used.push(idx);var q=Q[idx];
+  var order=q[1].map(function(o,i){return{t:o,c:i===q[2]}}).sort(function(){return Math.random()-.5});
+  cur={order:order,why:q[3],star:!!STAR[pos[turn]]};
+  $("qt").textContent=(cur.star?'★ Double points! ':'')+q[0];
+  $("opts").innerHTML="";$("why").textContent="";$("next").classList.add("hide");
+  order.forEach(function(o,i){var b=document.createElement("button");b.className="opt";b.textContent=o.t;b.onclick=function(){answer(i)};$("opts").appendChild(b)});
+  $("q").classList.remove("hide");
+}
+function answer(i){
+  if(!cur||over)return;
+  var bs=$("opts").children;
+  for(var k=0;k<bs.length;k++){bs[k].disabled=true;if(cur.order[k].c)bs[k].classList.add("ok")}
+  var good=cur.order[i].c;
+  if(!good)bs[i].classList.add("no");
+  else pts[turn]+=cur.star?20:10;
+  $("why").textContent=(good?"Correct! ":"Not quite. ")+cur.why;
+  cur=null;render();$("next").classList.remove("hide");
+}
+$("next").onclick=function(){$("q").classList.add("hide");turn=(turn+1)%teams.length;busy=false;$("roll").disabled=false;$("dice").textContent="–";render()};
+function finish(){
+  over=true;clearInterval(tick);
+  $("game").classList.add("hide");$("end").classList.remove("hide");
+  var mx=Math.max.apply(null,pts),w=teams.filter(function(t,i){return pts[i]===mx});
+  $("winner").textContent=w.length>1?"It’s a tie: "+w.join(" & ")+" ("+mx+" pts)":"Winner: "+w[0]+" ("+mx+" pts)";
+  var rank=teams.map(function(t,i){return[t,pts[i]]}).sort(function(a,b){return b[1]-a[1]});
+  $("final").innerHTML="<ol>"+rank.map(function(r){return"<li>"+esc(r[0])+": "+r[1]+" pts</li>"}).join("")+"</ol>";
+}
+$("again").onclick=function(){$("end").classList.add("hide");$("setup").classList.remove("hide");drawTeams()};
+drawTeams();
+</script>
+</body>
+</html>
